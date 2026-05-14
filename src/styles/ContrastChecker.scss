@@ -1,0 +1,40 @@
+@use 'variables' as *;
+
+.contrast-checker {
+  text-align: center;
+  padding: 2rem;
+
+  &__title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+  }
+
+  &__scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+  }
+
+  &__shape {
+    width: 150px;
+    height: 150px;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: morph 4s ease-in-out infinite, spin 6s linear infinite;
+    transition: background 0.5s ease;
+  }
+}
+
+@keyframes morph {
+  0%   { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  25%  { border-radius: 50% 50% 30% 70% / 50% 70% 30% 50%; }
+  50%  { border-radius: 70% 30% 50% 50% / 30% 70% 70% 30%; }
+  75%  { border-radius: 30% 70% 70% 30% / 70% 30% 30% 70%; }
+  100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
